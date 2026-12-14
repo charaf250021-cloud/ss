@@ -1,0 +1,6 @@
+{
+  "name": "مِدار — منصة تواصل اجتماعي",
+  "description": "تطبيق تواصل اجتماعي عربي لنشر الأفكار والصور، متابعة الأعضاء، والتواصل عبر الرسائل المباشرة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

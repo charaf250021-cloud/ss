@@ -1,0 +1,911 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public profile directory record for a social community member.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_]+$"
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 160000
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "statusNote": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "accentColor": {
+          "type": "string",
+          "enum": ["default", "sky", "amber", "emerald", "rose", "violet"]
+        },
+        "avatarShape": {
+          "type": "string",
+          "enum": ["circle", "rounded"]
+        },
+        "coverOverlay": {
+          "type": "string",
+          "enum": ["soft", "deep", "clear"]
+        },
+        "interests": {
+          "type": "array"
+        },
+        "pinnedPostId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "layoutMode": {
+          "type": "string",
+          "enum": ["list", "grid"]
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"]
+        },
+        "role": {
+          "type": "string",
+          "enum": ["founder", "member"]
+        },
+        "isVerified": {
+          "type": "boolean"
+        },
+        "followersCount": {
+          "type": "number"
+        },
+        "followingCount": {
+          "type": "number"
+        },
+        "postsCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "username",
+        "bio",
+        "avatarUrl",
+        "visibility",
+        "followersCount",
+        "followingCount",
+        "postsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII record isolated per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A published community post with public or private visibility.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "authorUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_]+$"
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Post text content (required when no media is attached)."
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["عام", "تقنية", "تصميم", "حوار", "إبداع"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 360000
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["none", "image", "video"]
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "videoPosterUrl": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "mediaDurationSec": {
+          "type": "number"
+        },
+        "mediaAspect": {
+          "type": "string",
+          "enum": ["original", "square", "portrait", "landscape"]
+        },
+        "mediaFilter": {
+          "type": "string",
+          "enum": ["original", "warm", "cool", "vivid", "bw", "vintage"]
+        },
+        "videoMutedDefault": {
+          "type": "boolean"
+        },
+        "videoLoopDefault": {
+          "type": "boolean"
+        },
+        "mediaTrimStartSec": {
+          "type": "number"
+        },
+        "mediaTrimEndSec": {
+          "type": "number"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"]
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "commentsCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorUsername",
+        "authorAvatar",
+        "content",
+        "topic",
+        "imageUrl",
+        "visibility",
+        "likesCount",
+        "commentsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "A user like reaction on a post.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A comment or nested reply under a post, optionally containing an image.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "authorUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_]+$"
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 360000
+        },
+        "parentCommentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "replyToName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "postId",
+        "authorId",
+        "authorName",
+        "authorUsername",
+        "authorAvatar",
+        "content",
+        "createdAt"
+      ]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour photo or video story shared by a community member.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "authorUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_]+$"
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "authorAvatarShape": {
+          "type": "string",
+          "enum": ["circle", "rounded"]
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["image", "video"]
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 360000
+        },
+        "posterUrl": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"]
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAtMs": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorUsername",
+        "authorAvatar",
+        "mediaType",
+        "mediaUrl",
+        "visibility",
+        "createdAt",
+        "expiresAtMs"
+      ]
+    },
+    "FollowRequest": {
+      "title": "FollowRequest",
+      "description": "Pending request to follow a private account.",
+      "type": "object",
+      "properties": {
+        "requesterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requesterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "requesterUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_]+$"
+        },
+        "requesterAvatar": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "requesterId",
+        "targetId",
+        "requesterName",
+        "requesterUsername",
+        "requesterAvatar",
+        "createdAt"
+      ]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Follower-following edge between two users.",
+      "type": "object",
+      "properties": {
+        "followerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "followingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["followerId", "followingId", "createdAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Saved post bookmark owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging thread between two participants.",
+      "type": "object",
+      "properties": {
+        "participantIds": {
+          "type": "array"
+        },
+        "lastMessage": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "lastSenderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unreadCounts": {
+          "type": "object",
+          "description": "Per-participant unread message counts keyed by participant UID."
+        },
+        "wallpaper": {
+          "type": "string",
+          "maxLength": 160000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "participantIds",
+        "lastMessage",
+        "lastSenderId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "A single message inside a direct conversation, optionally containing a photo, video, or file attachment.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "attachmentType": {
+          "type": "string",
+          "enum": ["none", "image", "video", "audio", "file"]
+        },
+        "attachmentUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "attachmentName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "attachmentMime": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "attachmentSize": {
+          "type": "number"
+        },
+        "attachmentDurationSec": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["conversationId", "senderId", "senderName", "text", "createdAt"]
+    },
+    "UserBlock": {
+      "title": "UserBlock",
+      "description": "Block relationship preventing interactions, content visibility, and messaging between two users.",
+      "type": "object",
+      "properties": {
+        "blockerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "blockedId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["blockerId", "blockedId", "createdAt"]
+    },
+    "ActivityNotification": {
+      "title": "ActivityNotification",
+      "description": "In-app activity notification for likes, comments, replies, follows, follow requests, and verification (never direct messages).",
+      "type": "object",
+      "properties": {
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "actorUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_]+$"
+        },
+        "actorAvatar": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "actorAvatarShape": {
+          "type": "string",
+          "enum": ["circle", "rounded"]
+        },
+        "type": {
+          "type": "string",
+          "enum": ["like", "comment", "reply", "follow", "follow_request", "follow_accept", "verified", "post"]
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "commentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "previewText": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "recipientId",
+        "actorId",
+        "actorName",
+        "actorUsername",
+        "actorAvatar",
+        "type",
+        "read",
+        "createdAt"
+      ]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC audio or video call session between two users with offer/answer signaling.",
+      "type": "object",
+      "properties": {
+        "callerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "calleeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "callerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "callerUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_]+$"
+        },
+        "callerAvatar": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "callerAvatarShape": {
+          "type": "string",
+          "enum": ["circle", "rounded"]
+        },
+        "calleeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "calleeUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_]+$"
+        },
+        "calleeAvatar": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "calleeAvatarShape": {
+          "type": "string",
+          "enum": ["circle", "rounded"]
+        },
+        "participantIds": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_\\-]+$"
+          }
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["audio", "video"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ringing", "active", "ended", "declined", "missed"]
+        },
+        "offer": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string", "enum": ["offer"] },
+            "sdp": { "type": "string", "minLength": 10, "maxLength": 30000 }
+          },
+          "required": ["type", "sdp"]
+        },
+        "answer": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string", "enum": ["answer"] },
+            "sdp": { "type": "string", "minLength": 10, "maxLength": 30000 }
+          },
+          "required": ["type", "sdp"]
+        },
+        "callerMuted": { "type": "boolean" },
+        "calleeMuted": { "type": "boolean" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "callerId",
+        "calleeId",
+        "callerName",
+        "callerUsername",
+        "callerAvatar",
+        "calleeName",
+        "calleeUsername",
+        "calleeAvatar",
+        "participantIds",
+        "mode",
+        "status",
+        "offer",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CallIceCandidate": {
+      "title": "CallIceCandidate",
+      "description": "ICE network candidate exchanged during WebRTC call negotiation.",
+      "type": "object",
+      "properties": {
+        "callId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "candidate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "sdpMid": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sdpMLineIndex": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["callId", "senderId", "candidate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public profile records readable by authenticated community members."
+    },
+    "/users_public/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/ActivityNotification" },
+      "description": "Activity notifications scoped to a recipient user (excluding direct messages)."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Isolated PII records accessible strictly by the account owner."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Community posts feed."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Per-user like records under a post."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments and nested replies belonging to a post."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "24-hour user stories."
+    },
+    "/follow_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FollowRequest" },
+      "description": "Pending follow requests for private accounts."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/Follow" },
+      "description": "Follow relationships between users."
+    },
+    "/blocks/{blockId}": {
+      "schema": { "$ref": "#/entities/UserBlock" },
+      "description": "User block records preventing interactions and messaging."
+    },
+    "/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Saved post bookmarks per user."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct messaging threads between two users."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Messages belonging to a direct conversation."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "WebRTC call signaling sessions scoped to two participants."
+    },
+    "/calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/CallIceCandidate" },
+      "description": "ICE candidates belonging to a WebRTC call session."
+    }
+  }
+}
